@@ -1,0 +1,66 @@
+logging:
+  level:
+    ROOT: ${LOG_LEVEL:INFO}
+auth:
+  token:
+    publicKey: ${TOKEN_PUBLIC_KEY}
+
+file-processor:
+  .cors:
+    allowed: ${CORS_ALLOWED_HOSTS}
+  filesProcessorQueue: ${FILE_PROCESSOR_QUEUE}
+  filesProcessorCustomQueue: ${FILE_PROCESSOR_CUSTOM_QUEUE:file-processor-custom-queue}
+  campaignProcessedQueue: ${CAMPAIGN_PROCESSED_QUEUE}
+  pendingEmailFileQueue: ${PENDING_EMAIL_FILE_QUEUE}
+  emailCampaignProcessedQueue: ${EMAIL_CAMPAIGN_PROCESSED_QUEUE}
+  aws:
+    s3:
+      endpoint: ${AWS_S3_ENDPOINT:}
+      region: ${AWS_S3_REGION}
+      bucket: ${AWS_S3_BUCKET}
+      public-bucket: ${AWS_S3_PUBLIC_BUCKET}
+      signedUrlValidity: ${AWS_SIGNED_URL_VALIDITY}
+      baseUploadFolder: ${AWS_BASE_UPLOAD_FOLDER:/}
+    secretAccessKey: ${AWS_SECRET_ACCESS_KEY}
+    accessKeyId: ${AWS_ACCESS_KEY_ID}
+server:
+  port: ${SERVER_PORT:8080}
+  tomcat:
+    threads:
+      max: ${TOMCAT_MAX_THREADS:30}
+      min-spare: ${TOMCAT_MIN_SPARE_THREADS:3}
+    max-connections: ${TOMCAT_MAX_CONNECTIONS:100}
+    accept-count: ${TOMCAT_ACCEPT_COUNT:50}
+
+spring:
+  activemq:
+    broker-url: ${ACTIVE_MQ_BROKER_URL}
+    user: ${ACTIVE_MQ_BROKER_USER}
+    password: ${ACTIVE_MQ_BROKER_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 128MB
+      max-request-size: 128MB
+      enabled: true
+
+management:
+  endpoints:
+    enabled-by-default: false
+    web:
+      exposure:
+        include: health
+      base-path: "/"
+      path-mapping:
+        health: "_health"
+  endpoint:
+    health:
+      enabled: true
+      cache:
+        time-to-live: 60s
+      show-components: always
+      show-details: always
+      probes:
+        enabled: true
+        add-additional-paths: true
+  server:
+    port: ${MANAGEMENT_PORT:8081}

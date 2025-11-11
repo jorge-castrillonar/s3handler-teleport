@@ -1,0 +1,32 @@
+auth:
+    token:
+        publicKey: MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDFRomeunmzAqpp96K8HvTI4/FQ9hhFLJJRzhAZ45PT9V0kHFj5wQ7FGUcfN9v70ksHFY1OHWJMvTP40sSUOzCtQHnHCBZ8kyhhhYG9GbNeXg6p1vW+IreRtBuPqB0QEIu2TIxut72FdaWL9gBcX0RjPolIlWUqGPtrWB5sCSm68wIDAQAB
+
+cloudcontactai:
+    .cors:
+        allowed: "*"
+    filesProcessorQueue: file-processor-junit
+    campaignProcessedQueue: campaign-processed-junit
+    pendingEmailFileQueue: pending-email-junit
+    emailCampaignProcessedQueue: email-processed-junit
+    createAccountsQueue: create-accounts-junit
+    pendingVoiceFileQueue: pending-voice-junit
+    voiceCampaignProcessedQueue: voice-campaign-junit
+    createContactsQueue: create-contacts-junit
+    aws:
+        s3:
+            endpoint: http://localhost:9002
+            region: us-east-1
+            bucket: process
+            signedUrlValidity: 10
+            baseUploadFolder: upload
+        secretAccessKey: secretkey
+        accessKeyId: accesskey
+server:
+    port: 8080
+
+spring:
+    activemq:
+        broker-url: activemq://test
+        user: user
+        password: pwd
